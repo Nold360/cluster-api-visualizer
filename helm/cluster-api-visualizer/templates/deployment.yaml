@@ -21,4 +21,14 @@ spec:
         imagePullPolicy: {{ .Values.image.imagePullPolicy }}
         ports:
         - containerPort: 8081
+        volumeMounts:
+        - mountPath: /app/tmp
+          name: tmp
+        - mountPath: /.config
+          name: config
+      volumes:
+      - name: tmp
+        emptyDir: {}
+      - name: config
+        emptyDir: {}
       serviceAccountName: capi-visualizer
